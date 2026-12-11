@@ -68,10 +68,21 @@
       font-size: 14px;
       color: #94A3B8;
       letter-spacing: 0.01em;
+      padding: 0 24px;
+      text-align: center;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+    .veil-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
     }
     .mirror-btn {
       display: none;
-      margin-top: 8px;
       padding: 10px 18px;
       border-radius: 10px;
       background: #DC2626;
@@ -79,6 +90,17 @@
       font-size: 13px;
       font-weight: 600;
       border: none;
+      cursor: pointer;
+    }
+    .show-btn {
+      display: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       cursor: pointer;
     }
     @keyframes pulse {
@@ -93,7 +115,10 @@
       <img src="assets/icon-192.png" alt="Turnitout" />
     </div>
     <div class="status-txt" id="status-txt">Connecting to Turnitout...</div>
-    <button class="mirror-btn" id="mirror-btn" type="button">Switch to Worker Node</button>
+    <div class="veil-actions">
+      <button class="mirror-btn" id="mirror-btn" type="button">Try Another Server</button>
+      <button class="show-btn" id="show-btn" type="button">Show Screen</button>
+    </div>
   </div>
 
   <iframe
@@ -115,20 +140,25 @@
         "https://turnitout6.streamlit.app",
         "https://turnitout7.streamlit.app"
       ];
+      var MAX_AUTO_FAILOVERS = 2;
       var nodeIdx = 0;
       var frame = document.getElementById("twa-frame");
       var veil = document.getElementById("boot-veil");
       var statusTxt = document.getElementById("status-txt");
       var mirrorBtn = document.getElementById("mirror-btn");
+      var showBtn = document.getElementById("show-btn");
 
       var params = new URLSearchParams(window.location.search);
       var pageParam = params.get("page");
       var settled = false;
+      var revealed = false;
       var loadGen = 0;
       var slowTimer = null;
       var revealTimer = null;
       var frameLoaded = false;
       var healthOk = false;
+      var probeFailed = false;
+      var activeSrc = "";
 
       function buildUrl(base, idx) {
         var u = base + "/?embed=true&embed_options=dark_theme&source=twa";
@@ -148,6 +178,7 @@
         if (revealTimer) clearTimeout(revealTimer);
         revealTimer = setTimeout(function () {
           if (gen === loadGen) {
+            revealed = true;
             veil.classList.add("hidden");
           }
         }, delayMs);
@@ -172,12 +203,19 @@
         });
       }
 
+      function showRecoveryActions() {
+        mirrorBtn.style.display = "inline-block";
+        showBtn.style.display = "inline-block";
+      }
+
       function connectNode(idx, autoAttempt) {
         loadGen += 1;
         var myGen = loadGen;
         settled = false;
+        revealed = false;
         frameLoaded = false;
         healthOk = false;
+        probeFailed = false;
         nodeIdx = idx % nodes.length;
         veil.classList.remove("hidden");
         if (slowTimer) clearTimeout(slowTimer);
@@ -187,48 +225,69 @@
           ? "Connecting to Turnitout..."
           : "Connecting to Backup Server " + nodeIdx + "...";
         mirrorBtn.style.display = "none";
+        showBtn.style.display = "none";
 
-        frame.src = buildUrl(nodes[nodeIdx], nodeIdx);
+        activeSrc = buildUrl(nodes[nodeIdx], nodeIdx);
+        frame.src = activeSrc;
 
-        // Show manual fallback switcher if a node takes a while to wake up
+        // Show manual controls if a node takes a while to wake up
         slowTimer = setTimeout(function () {
           if (myGen === loadGen && !settled) {
             statusTxt.textContent = "Server is waking up...";
-            mirrorBtn.style.display = "inline-block";
+            showRecoveryActions();
           }
         }, 7000);
 
-        // Stay on turnitout.streamlit.app whenever healthy; auto-failover only on timeout/error
-        probeNode(nodes[nodeIdx], 6500).then(function (healthy) {
-          if (myGen !== loadGen) return;
+        // Optional fast-path & bounded failover (at most MAX_AUTO_FAILOVERS hops; never loop 1..8)
+        probeNode(nodes[nodeIdx], 11000).then(function (healthy) {
+          if (myGen !== loadGen || revealed) return;
           if (healthy) {
             healthOk = true;
+            probeFailed = false;
             if (frameLoaded) {
-              revealFrame(1800, myGen);
-            } else {
+              revealFrame(900, myGen);
+            } else if (!settled) {
               revealTimer = setTimeout(function () {
-                revealFrame(1200, myGen);
-              }, 3500);
+                revealFrame(900, myGen);
+              }, 2500);
             }
           } else {
-            mirrorBtn.style.display = "inline-block";
-            statusTxt.textContent = "Primary node busy, switching to fallback...";
-            if (autoAttempt < nodes.length - 1) {
+            probeFailed = true;
+            if (autoAttempt < MAX_AUTO_FAILOVERS) {
+              settled = false;
+              if (revealTimer) clearTimeout(revealTimer);
+              statusTxt.textContent = "Trying backup server " + ((nodeIdx + 1) % nodes.length) + "...";
               connectNode(nodeIdx + 1, autoAttempt + 1);
+            } else {
+              // Stop auto-looping and keep current iframe intact with honest recovery controls
+              settled = false;
+              if (slowTimer) clearTimeout(slowTimer);
+              if (revealTimer) clearTimeout(revealTimer);
+              statusTxt.textContent = "Cannot reach Turnitout servers. Check your Wi-Fi, Private DNS, or VPN, then retry.";
+              showRecoveryActions();
             }
           }
         });
       }
 
       frame.addEventListener("load", function () {
+        if (!activeSrc) return;
         frameLoaded = true;
-        if (healthOk || typeof fetch === "undefined") {
-          revealFrame(1800, loadGen);
+        if (healthOk || !probeFailed) {
+          revealFrame(900, loadGen);
         }
       });
 
       mirrorBtn.addEventListener("click", function () {
-        connectNode(nodeIdx + 1, 0);
+        connectNode(nodeIdx + 1, MAX_AUTO_FAILOVERS);
+      });
+
+      showBtn.addEventListener("click", function () {
+        settled = true;
+        revealed = true;
+        if (slowTimer) clearTimeout(slowTimer);
+        if (revealTimer) clearTimeout(revealTimer);
+        veil.classList.add("hidden");
       });
 
       connectNode(0, 0);
