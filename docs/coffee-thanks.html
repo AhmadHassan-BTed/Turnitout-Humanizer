@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You So Much! · Turnitout</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px 28px 16px;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 221, 0, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(230, 57, 70, 0.16), transparent 48%),
+        #080C15;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand-logo { height: 30px; width: auto; display: block; }
+    .app-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .app-link:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(148, 163, 184, 0.42); color: #FFFFFF; }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+      border: 1px solid rgba(255, 221, 0, 0.34);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.68), 0 0 40px rgba(255, 221, 0, 0.08);
+    }
+    .top {
+      padding: 15px 22px;
+      background: linear-gradient(90deg, rgba(255, 221, 0, 0.13) 0%, rgba(230, 57, 70, 0.10) 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .app-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0F172A;
+    }
+    .merchant-name { font-size: 14px; font-weight: 800; color: #F8FAFC; line-height: 1.2; }
+    .merchant-sub { font-size: 11.3px; color: #94A3B8; margin-top: 1px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #FFDD00;
+      color: #0D0C22;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .body { padding: 26px 24px 24px 24px; text-align: center; }
+    .cup-circle {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px auto;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #FFE11A 0%, #FFDD00 100%);
+      color: #0D0C22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(255, 221, 0, 0.34);
+    }
+    h1 { font-size: 26px; font-weight: 850; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px; }
+    .lead { color: #CBD5E1; font-size: 14.4px; line-height: 1.62; margin: 0 auto 18px auto; max-width: 460px; }
+    .note-box {
+      text-align: left;
+      background: rgba(9, 14, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-left: 3px solid #FFDD00;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+    .note-sign { margin-top: 8px; color: #F8FAFC; font-weight: 700; font-size: 12.8px; }
+    .receipt-box {
+      display: none;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 12.4px;
+    }
+    .r-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+    .r-row + .r-row { border-top: 1px solid rgba(148, 163, 184, 0.10); }
+    .r-k { color: #64748B; }
+    .r-v { color: #F1F5F9; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42);
+      transition: all 0.16s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-row {
+      display: flex;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .btn-ghost {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+      font-weight: 600;
+      font-size: 12.8px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); color: #FFFFFF; }
+    .footer {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 18px;
+      text-align: center;
+      color: #64748B;
+      font-size: 11.8px;
+      line-height: 1.6;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .footer-links a { color: #94A3B8; text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: #F8FAFC; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="index.html" aria-label="Turnitout Home">
+      <img class="brand-logo" src="assets/logo.svg" alt="Turnitout" />
+    </a>
+    <a class="app-link" href="https://turnitout.streamlit.app">Open Turnitout App →</a>
+  </header>
+
+  <main class="card">
+    <div class="top">
+      <div class="top-left">
+        <img class="app-emblem" src="assets/icon-192.png" alt="Turnitout Icon" />
+        <div>
+          <div class="merchant-name">Turnitout · Community Support</div>
+          <div class="merchant-sub">Built &amp; Maintained by Ahmad Hassan</div>
+        </div>
+      </div>
+      <span class="badge" id="statusBadge">COFFEE RECEIVED</span>
+    </div>
+
+    <div class="body">
+      <div class="cup-circle" id="cupCircle" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0D0C22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 9h11v6.2a4.8 4.8 0 0 1-4.8 4.8H9.8A4.8 4.8 0 0 1 5 15.2V9z" fill="#FFFFFF"/>
+          <path d="M16 10.5h1.8a2.5 2.5 0 0 1 0 5H16"/>
+          <path d="M4.2 9h12.6"/>
+          <path d="M8.5 5.6c0-.9.6-1.4.6-2.1M12.2 5.6c0-.9.6-1.4.6-2.1"/>
+          <path d="M10.5 13.2c-.5-.6-1.4-.5-1.7.1-.3.6.1 1.4 1.7 2.4 1.6-1 2-1.8 1.7-2.4-.3-.6-1.2-.7-1.7-.1z" fill="#FFDD00" stroke="none"/>
+        </svg>
+      </div>
+
+      <h1 id="heading">Thank You So Much!</h1>
+      <p class="lead" id="leadText">
+        Seriously, thank you for buying me a coffee. Managing Turnitout alongside everyday life isn't easy, and kindness like yours genuinely keeps this project alive and free for students around the world.
+      </p>
+
+      <div class="note-box" id="noteBox">
+        Every coffee goes straight toward keeping Turnitout's 8-node server cluster fast, private, and free forever. If you ever need anything or have a feature idea, my WhatsApp is always open.
+        <div class="note-sign">— Ahmad Hassan, Creator of Turnitout</div>
+      </div>
+
+      <div class="receipt-box" id="receiptBox"></div>
+
+      <a class="btn" id="primaryBtn" href="https://turnitout.streamlit.app">Return to Turnitout App →</a>
+      <div class="btn-row">
+        <a class="btn-ghost" href="https://wa.me/923225522383?text=Hi%20Ahmad!%20Just%20bought%20you%20a%20coffee%20to%20support%20Turnitout!" target="_blank" rel="noopener noreferrer">Say Hi on WhatsApp</a>
+        <a class="btn-ghost" href="support.html">More Support Options</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>Turnitout · Open &amp; Free for Students Worldwide</div>
+    <div class="footer-links">
+      <a href="index.html">Website</a>
+      <a href="https://turnitout.streamlit.app">Turnitout App</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:ahmadhassan.bted@gmail.com">ahmadhassan.bted@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      var params = new URLSearchParams(window.location.search);
+      var payId = (params.get("payment") || params.get("payment_id") || params.get("receipt_id") || "").trim();
+      var status = (params.get("status") || params.get("checkout_status") || "").trim();
+      var stLow = status.toLowerCase();
+      var isFailed = stLow === "failed" || stLow === "canceled" || stLow === "cancelled" || stLow === "error";
+
+      if (isFailed) {
+        var badge = document.getElementById("statusBadge");
+        badge.textContent = "NOT COMPLETED";
+        badge.style.background = "rgba(239,68,68,0.22)";
+        badge.style.color = "#FCA5A5";
+        document.getElementById("heading").textContent = "Checkout Was Not Completed";
+        document.getElementById("leadText").textContent = "No charge went through. Thank you for even considering supporting Turnitout — you can try again anytime or just keep enjoying Turnitout for free!";
+        document.getElementById("noteBox").style.display = "none";
+        return;
+      }
+
+      if (payId || status) {
+        var box = document.getElementById("receiptBox");
+        var rows = [];
+        if (payId) rows.push(["Whop Receipt ID", payId]);
+        if (status) rows.push(["Status", status]);
+        rows.push(["Issued", new Date().toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })]);
+        box.innerHTML = rows.map(function (r) {
+          return "<div class='r-row'><span class='r-k'>" + esc(r[0]) + "</span><span class='r-v'>" + esc(r[1]) + "</span></div>";
+        }).join("");
+        box.style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>

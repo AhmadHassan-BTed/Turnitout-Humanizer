@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Confirmed · Turnitout Official Turnitin Reports</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px 26px 16px;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(230, 57, 70, 0.14), transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(37, 99, 235, 0.18), transparent 48%),
+        #080C15;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .app-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .app-link:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(148, 163, 184, 0.42);
+      color: #FFFFFF;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .top {
+      padding: 15px 22px;
+      background: linear-gradient(90deg, rgba(230, 57, 70, 0.10) 0%, rgba(37, 99, 235, 0.12) 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      background: #0F172A;
+    }
+    .merchant-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #F8FAFC;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .merchant-sub {
+      font-size: 11.3px;
+      color: #94A3B8;
+      margin-top: 1px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      font-size: 10.8px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .body { padding: 22px; }
+    .hero-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .status-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #34D399;
+      flex-shrink: 0;
+    }
+    .status-icon.failed {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #F87171;
+    }
+    .status-icon.info {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: rgba(96, 165, 250, 0.42);
+      color: #60A5FA;
+    }
+    h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .sub { color: #94A3B8; font-size: 13.2px; line-height: 1.55; margin-bottom: 16px; }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #CBD5E1;
+      font-size: 11.4px;
+      font-weight: 600;
+    }
+    .tii-mini {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5.5' fill='%23D9272E'/%3E%3Cpath d='M9.1 6.2h2.8v3h2.4v2.3h-2.4v4.1c0 .9.4 1.3 1.2 1.3.4 0 .8-.1 1.1-.2v2.3c-.5.2-1.2.3-1.9.3-2.2 0-3.2-1.1-3.2-3.4v-4.4H7.4V9.2h1.7v-3z' fill='%23FFFFFF'/%3E%3Ccircle cx='17.6' cy='6.4' r='4.2' fill='%230072CE'/%3E%3Cpath d='M15.7 6.4l1.2 1.2 2.4-2.4' fill='none' stroke='%23FFFFFF' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 15px 15px;
+      background-repeat: no-repeat;
+    }
+    .ledger {
+      background: rgba(9, 14, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+    }
+    .ledger-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .ledger-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.16);
+      font-size: 11.4px;
+      color: #64748B;
+      line-height: 1.45;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 6px 0;
+      font-size: 12.8px;
+    }
+    .row + .row { border-top: 1px solid rgba(148, 163, 184, 0.10); }
+    .k { color: #64748B; flex-shrink: 0; }
+    .v { color: #F1F5F9; font-weight: 600; text-align: right; word-break: break-word; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #93C5FD; }
+    .steps {
+      background: rgba(37, 99, 235, 0.07);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .steps-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #BFDBFE;
+      margin-bottom: 8px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.2px;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+    .step-item + .step-item { margin-top: 6px; }
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.42);
+      color: #DBEAFE;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42);
+      transition: all 0.16s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost {
+      display: block;
+      width: 100%;
+      margin-top: 9px;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .hint {
+      margin-top: 12px;
+      text-align: center;
+      color: #64748B;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .pause-link {
+      background: none;
+      border: none;
+      color: #93C5FD;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0 2px;
+      margin-left: 6px;
+    }
+    .pause-link:hover { color: #FFFFFF; }
+    .footer {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 18px;
+      text-align: center;
+      color: #64748B;
+      font-size: 11.8px;
+      line-height: 1.6;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .footer-links a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: #F8FAFC; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="index.html" aria-label="Turnitout Home">
+      <img class="brand-logo" src="assets/logo.svg" alt="Turnitout" />
+    </a>
+    <a class="app-link" href="https://turnitout.streamlit.app">Back to Turnitout App →</a>
+  </header>
+
+  <main class="card">
+    <div class="top">
+      <div class="top-left">
+        <img class="app-emblem" src="assets/icon-192.png" alt="Turnitout Icon" />
+        <div>
+          <div class="merchant-name">Turnitout · Official Reports</div>
+          <div class="merchant-sub">Verified Merchant · Ahmad Hassan</div>
+        </div>
+      </div>
+      <span class="badge" id="statusBadge">PAYMENT CONFIRMED</span>
+    </div>
+
+    <div class="body">
+      <div class="hero-row">
+        <div class="status-icon" id="statusIcon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div>
+          <h1 id="heading">Payment Confirmed</h1>
+        </div>
+      </div>
+      <p class="sub" id="subText">
+        Thank you for your order! Your Whop payment receipt and order summary are ready below. Open WhatsApp to send your document(s) and receive both official Turnitin PDFs.
+      </p>
+
+      <div class="trust-strip" id="trustStrip">
+        <span class="trust-chip"><span class="tii-mini" aria-hidden="true"></span>Original Instructor AI + Similarity PDFs</span>
+        <span class="trust-chip">No-Repository (Never Stored)</span>
+        <span class="trust-chip">Secured by Whop</span>
+      </div>
+
+      <div class="ledger" id="ledgerCard">
+        <div class="ledger-title">Official Order Receipt</div>
+        <div id="ledger"></div>
+        <div class="ledger-note" id="ledgerNote">Any promo code or local currency conversion applied at Whop checkout is reflected on your official Whop email receipt.</div>
+      </div>
+
+      <div class="steps" id="stepsBox">
+        <div class="steps-title">What happens next</div>
+        <div class="step-item"><span class="step-num">1</span><span>Tap <strong>Open WhatsApp</strong> below: your Receipt ID and order summary are pre-filled automatically.</span></div>
+        <div class="step-item"><span class="step-num">2</span><span>Drop your <strong>.docx / .pdf</strong> file in the chat (skip if you already pasted a Drive/OneDrive link at checkout).</span></div>
+        <div class="step-item"><span class="step-num">3</span><span>Receive both official Turnitin <strong>AI &amp; Similarity PDF reports</strong> directly back on WhatsApp.</span></div>
+      </div>
+
+      <a class="btn" id="waBtn" href="https://wa.me/923225522383">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12.031 2C6.504 2 2.008 6.496 2.008 12.023c0 1.766.461 3.49 1.337 5.012L2 22l5.093-1.335a9.98 9.98 0 0 0 4.938 1.304h.004c5.526 0 10.022-4.496 10.022-10.023 0-2.677-1.042-5.194-2.936-7.088A9.956 9.956 0 0 0 12.031 2zm5.858 14.186c-.246.693-1.44 1.326-1.992 1.404-.517.074-1.186.106-1.915-.125-.443-.14-1.012-.327-1.74-.641-3.063-1.323-5.063-4.405-5.216-4.609-.152-.204-1.244-1.656-1.244-3.159 0-1.503.788-2.242 1.067-2.548.279-.306.61-.383.813-.383.203 0 .407.002.585.011.188.009.44-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.153.178-.321.398-.458.535-.153.152-.312.318-.134.624.178.306.791 1.305 1.698 2.113 1.167 1.041 2.151 1.364 2.456 1.517.305.153.483.127.661-.076.178-.204.763-.891.966-1.197.204-.306.407-.255.687-.153.28.102 1.78.84 2.085.993.305.153.509.229.585.356.076.128.076.739-.17 1.432z"/></svg>
+        <span id="waBtnLbl">Open WhatsApp &amp; Send Document</span>
+      </a>
+      <button type="button" class="btn-ghost" id="copyBtn">Copy Receipt Message</button>
+      <p class="hint" id="redirectHint">Opening WhatsApp automatically in <strong id="countdown" style="color:#CBD5E1;">20</strong>s… <button type="button" class="pause-link" id="pauseBtn">Stay on page</button></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>Turnitout · Official Turnitin Report Service by Ahmad Hassan</div>
+    <div class="footer-links">
+      <a href="index.html">Website</a>
+      <a href="https://turnitout.streamlit.app">Turnitout App</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:ahmadhassan.bted@gmail.com">ahmadhassan.bted@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var PLAN_TO_CH = {
+        "plan_1CyXvToAUKK8Q": "ch_2ejq5qVAJJOobr5",
+        "plan_242BpMKJoCBHK": "ch_qKlasgN3VxzNdf5",
+        "plan_32CIPHGB2hWuD": "ch_2ic898fx0bwT4uF",
+        "plan_4Fugc5L6YZS94": "ch_3Es7wPvbyxzQsIL",
+        "plan_5bjuz2OHkY2Ri": "ch_xMIa9XUXeewmXN7",
+        "plan_6zXwGeOYIhV45": "ch_HzZWuvDjGDAdmUW",
+        "plan_9fxNBm3KyFOrt": "ch_TafP17dbIHz1hx3",
+        "plan_BGMpomQLCcW91": "ch_qVY4OFTS8Zc5B8S",
+        "plan_HN6I3XRq8e0o1": "ch_YV1Ds8UmnoXtD9H",
+        "plan_IS3wM0HN5pfVy": "ch_tHgdJQbJvXYo9bn",
+        "plan_ITNoU9Z61N0HO": "ch_2kKUgZl6xjVK6J6",
+        "plan_IWWM1yG8OOqUW": "ch_ovYmjF2oV8k39wR",
+        "plan_KjZBHo7j1WeF1": "ch_EbDtZLJxmBXqBGo",
+        "plan_MrT1rQ8taRNpC": "ch_hbepu3QGva7YSYa",
+        "plan_ODKd5JqPKkj5D": "ch_o4ZeYy3ChVRTxhN",
+        "plan_Pgn8xJiYWIqjd": "ch_XX1lMnI0b6uWIVr",
+        "plan_RWLFIkzXm8hZN": "ch_fxHNrzCdhvY3Shf",
+        "plan_TW38Nl6EilWux": "ch_d5aLLbEeUGfW7tP",
+        "plan_UQyuwOxiYktBG": "ch_AsDQE0UvTuDvHLH",
+        "plan_VUC3xCPBjNxF7": "ch_0vbDJY5cv9frKQ5",
+        "plan_WbewGWmqeAZh3": "ch_mTH6l3huH6Ms8zY",
+        "plan_Y0jBUP0pX0S23": "ch_N89M1LiKmHM0d3j",
+        "plan_ZgveyPtJpDWJI": "ch_sBsmv0TefAheajN",
+        "plan_cPKA8nYezMDVk": "ch_326rHC1UTOHHFuv",
+        "plan_hkrEOyCojgono": "ch_xzZHbN3DwrQLlIm",
+        "plan_ln9eXMjejufyQ": "ch_3SZqcvFVkRv7aFD",
+        "plan_nH7Qj2BZ4ELRH": "ch_DtLP1iKUaHZaQfB",
+        "plan_o9ihmZb0uaCrz": "ch_vg9hmIjz3IPHHgA",
+        "plan_oTfykoN1Nzlyh": "ch_9DVKWbD12w7Bnqn",
+        "plan_oltjrmt15AOC8": "ch_jAvujOnTL8K6uh3",
+        "plan_u2OxzabfsTRNI": "ch_UtDV9S4jvNWIqW0",
+        "plan_vPQXaZ0aVBQRf": "ch_qr8qtlsoRWyR0eV",
+        "plan_vTJiTnB9IrBl7": "ch_Qj5JdxgwD4hCTj9",
+        "plan_w9LE5p4J3LDlS": "ch_10NEJYgJckemeYH",
+        "plan_zL7HsIcPYOfNh": "ch_o4zP38JxKYOPtlt",
+        "plan_zcU3p9TzkQVEO": "ch_oYVl7NmBvg7aGSy"
+      };
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function copyWithFallback(txt, onDone) {
+        function legacyCopy() {
+          var t = document.createElement("textarea");
+          t.value = txt;
+          t.style.position = "fixed";
+          t.style.opacity = "0";
+          document.body.appendChild(t);
+          t.focus();
+          t.select();
+          try { if (document.execCommand("copy")) onDone(); } catch (e) {}
+          document.body.removeChild(t);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(onDone).catch(legacyCopy);
+        } else {
+          legacyCopy();
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var rawQty = params.get("qty") || "";
+      var qty = /^\d+$/.test(rawQty) ? rawQty : "1";
+      var total = (params.get("total") || "").trim();
+      var disc = (params.get("disc") || "0").trim();
+      var planId = (params.get("plan") || "").trim();
+      var payId = (params.get("payment") || params.get("payment_id") || params.get("receipt_id") || "").trim();
+      var status = (params.get("status") || params.get("checkout_status") || "").trim();
+      var statusLower = status.toLowerCase();
+      var isFailed = statusLower === "failed" || statusLower === "canceled" || statusLower === "cancelled" || statusLower === "error";
+      var hasOrderParams = Boolean(planId || payId || status || rawQty);
+
+      var badge = document.getElementById("statusBadge");
+      var statusIcon = document.getElementById("statusIcon");
+      var heading = document.getElementById("heading");
+      var subText = document.getElementById("subText");
+      var ledgerCard = document.getElementById("ledgerCard");
+      var ledger = document.getElementById("ledger");
+      var stepsBox = document.getElementById("stepsBox");
+      var btn = document.getElementById("waBtn");
+      var btnLbl = document.getElementById("waBtnLbl");
+      var copyBtn = document.getElementById("copyBtn");
+      var hint = document.getElementById("redirectHint");
+
+      // Direct visit with no checkout/payment query params
+      if (!hasOrderParams) {
+        badge.textContent = "RECEIPT PORTAL";
+        badge.style.background = "rgba(37,99,235,0.16)";
+        badge.style.borderColor = "rgba(96,165,250,0.42)";
+        badge.style.color = "#93C5FD";
+        statusIcon.classList.add("info");
+        statusIcon.innerHTML = "<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><line x1='12' y1='16' x2='12' y2='12'></line><line x1='12' y1='8' x2='12.01' y2='8'></line></svg>";
+        heading.textContent = "Official Reports Receipt Portal";
+        subText.textContent = "No payment receipt was found in this link. To order Official Turnitin AI & Similarity Reports, start from the Turnitout app.";
+        if (ledgerCard) ledgerCard.style.display = "none";
+        if (stepsBox) stepsBox.style.display = "none";
+        btn.href = "https://turnitout.streamlit.app";
+        btnLbl.textContent = "Open Turnitout App →";
+        copyBtn.textContent = "Already Paid? Message Ahmad on WhatsApp";
+        copyBtn.onclick = function () {
+          window.location.href = "https://wa.me/923225522383?text=" + encodeURIComponent("Hi Ahmad! I paid for Official Turnitin Reports and am sharing my receipt & document(s) below:");
+        };
+        hint.textContent = "This page displays automatically right after completing Whop checkout.";
+        return;
+      }
+
+      var docWord = qty === "1" ? "document" : "documents";
+      var discTag = disc && disc !== "0" ? " (" + disc + "% OFF)" : "";
+      var pkgLine = qty + " " + docWord + discTag;
+      var orderLine = pkgLine + (total ? " · Base " + total : "");
+      var nowStr = new Date().toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+      // Always resolve to the reusable ch_... checkout link so retries keep redirect_url intact!
+      var resolvedChId = PLAN_TO_CH[planId] || (planId.indexOf("ch_") === 0 ? planId : "");
+      var checkoutLink = resolvedChId
+        ? "https://whop.com/checkout/" + encodeURIComponent(resolvedChId)
+        : (planId.indexOf("plan_") === 0 ? "https://whop.com/checkout/" + encodeURIComponent(planId) : "");
+
+      var rows = [
+        ["Service", "Official Turnitin AI & Similarity PDFs", false],
+        ["Package", pkgLine, false]
+      ];
+      if (total) rows.push(["Base Invoice", total, false]);
+      rows.push(["Issued", nowStr, false]);
+      if (payId) rows.push(["Whop Receipt ID", payId, true]);
+      if (status) rows.push(["Payment Status", status, false]);
+      if (resolvedChId || planId) rows.push(["Checkout Ref", resolvedChId || planId, true]);
+      rows.push(["Merchant", "Turnitout (Ahmad Hassan)", false]);
+
+      ledger.innerHTML = rows.map(function (r) {
+        return "<div class='row'><span class='k'>" + escHtml(r[0]) + "</span><span class='v" + (r[2] ? " mono" : "") + "'>" + escHtml(r[1]) + "</span></div>";
+      }).join("");
+
+      if (isFailed) {
+        badge.textContent = "PAYMENT NOT COMPLETED";
+        badge.style.background = "rgba(239,68,68,0.18)";
+        badge.style.borderColor = "rgba(248,113,113,0.45)";
+        badge.style.color = "#FCA5A5";
+        statusIcon.classList.add("failed");
+        statusIcon.innerHTML = "<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
+        heading.textContent = "Payment Did Not Complete";
+        subText.textContent = "No charge was completed. You can retry checkout below or message Ahmad on WhatsApp if your card had an issue.";
+        if (stepsBox) stepsBox.style.display = "none";
+        if (checkoutLink) {
+          btn.href = checkoutLink;
+          btnLbl.textContent = "Try Payment Again";
+        } else {
+          btn.href = "https://turnitout.streamlit.app";
+          btnLbl.textContent = "Return to Turnitout";
+        }
+        var helpMsg = "Hi Ahmad! My Whop payment for " + pkgLine + " did not go through" + (payId ? " (Ref: " + payId + ")" : "") + ". Can you help?";
+        copyBtn.textContent = "Need Help? Message on WhatsApp";
+        copyBtn.onclick = function () {
+          window.location.href = "https://wa.me/923225522383?text=" + encodeURIComponent(helpMsg);
+        };
+        hint.textContent = "Auto-redirect paused because payment was not completed.";
+        return;
+      }
+
+      var statusTag = statusLower === "succeeded" || statusLower === "success" ? "Paid" : status;
+      var lines = [
+        "Hi Ahmad! I just paid for Official Turnitin Reports (AI & Similarity).",
+        "",
+        "*Order:* " + orderLine
+      ];
+      if (payId) {
+        lines.push("*Receipt ID:* " + payId + (statusTag ? " (" + statusTag + ")" : ""));
+        lines.push("*Verify on Whop:* https://whop.com/dashboard/biz_WYwQhSQEs5t9P2/payments/" + encodeURIComponent(payId));
+      } else {
+        if (statusTag) lines.push("*Status:* " + statusTag);
+        lines.push("*Verify on Whop:* https://whop.com/dashboard/biz_WYwQhSQEs5t9P2/payments");
+      }
+      if (checkoutLink) {
+        lines.push("*Checkout:* " + checkoutLink);
+      } else if (planId) {
+        lines.push("*Checkout Ref:* " + planId);
+      }
+      lines.push("");
+      lines.push("Sharing my document(s) below for both official PDF reports. Thank you!");
+
+      var fullMsg = lines.join("\n");
+      var waUrl = "https://wa.me/923225522383?text=" + encodeURIComponent(fullMsg);
+      btn.href = waUrl;
+
+      var secs = 20;
+      var paused = false;
+      var cdEl = document.getElementById("countdown");
+      var pauseBtn = document.getElementById("pauseBtn");
+      var timer = setInterval(function () {
+        if (paused) return;
+        secs -= 1;
+        if (cdEl) cdEl.textContent = String(Math.max(0, secs));
+        if (secs <= 0) {
+          clearInterval(timer);
+          window.location.href = waUrl;
+        }
+      }, 1000);
+
+      function stopAutoRedirect(msg) {
+        paused = true;
+        clearInterval(timer);
+        if (hint) hint.textContent = msg || "Auto-redirect paused. Tap the button above whenever you are ready.";
+      }
+
+      if (pauseBtn) {
+        pauseBtn.onclick = function () {
+          stopAutoRedirect("Auto-redirect paused. Tap the button above whenever you are ready.");
+        };
+      }
+
+      copyBtn.onclick = function () {
+        stopAutoRedirect("Receipt copied. Tap the button above whenever you are ready.");
+        copyWithFallback(fullMsg, function () {
+          copyBtn.textContent = "Copied Receipt Details ✓";
+          setTimeout(function () { copyBtn.textContent = "Copy Receipt Message"; }, 2200);
+        });
+      };
+    })();
+  </script>
+</body>
+</html>

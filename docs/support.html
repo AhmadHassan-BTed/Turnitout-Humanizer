@@ -402,7 +402,27 @@
 
   <main class="support-page-container">
     <div class="support-hero">
-      <div class="support-hero-badge">
+      <div id="coffeeThanksBanner" style="display:none; background: linear-gradient(135deg, rgba(255, 221, 0, 0.16) 0%, rgba(15, 23, 42, 0.96) 100%); border: 1.5px solid rgba(255, 221, 0, 0.55); border-radius: 16px; padding: 24px 26px; margin-bottom: 30px; text-align: center; box-shadow: 0 14px 36px rgba(255, 221, 0, 0.14);">
+      <div style="display:inline-block; padding:4px 12px; border-radius:999px; background:#FFDD00; color:#0D0C22; font-size:12px; font-weight:800; letter-spacing:0.04em; margin-bottom:10px;">☕ COFFEE RECEIVED</div>
+      <h2 style="margin:0 0 8px 0; font-size:28px; color:#FFFFFF;">Thank you so much for the coffee!</h2>
+      <p style="margin:0 auto 16px auto; max-width:620px; font-size:15px; color:#E2E8F0; line-height:1.55;">
+        Your support genuinely means the world to me and directly helps keep Turnitout's servers running free for students worldwide.
+      </p>
+      <a href="https://turnitout.streamlit.app" style="display:inline-flex; align-items:center; justify-content:center; padding:11px 22px; border-radius:10px; background:#2563EB; color:#FFFFFF; font-weight:700; font-size:14px; text-decoration:none;">Return to Turnitout App →</a>
+    </div>
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var st = (p.get("status") || p.get("checkout_status") || "").toLowerCase();
+        var bad = st === "failed" || st === "canceled" || st === "cancelled" || st === "error";
+        if (p.get("thanks") === "coffee" && !bad) {
+          var el = document.getElementById("coffeeThanksBanner");
+          if (el) el.style.display = "block";
+        }
+      })();
+    </script>
+
+    <div class="support-hero-badge">
         <span class="heart-icon">❤️</span> DIRECT DEVELOPER SPONSORSHIP
       </div>
       <h1 class="support-hero-title">Support Turnitout & Infrastructure</h1>
@@ -420,6 +440,20 @@
       <div>
         <strong>Why Direct Methods?</strong> GitHub Sponsors and Stripe are currently unavailable in Pakistan. To make international developer support fast and accessible without third-party platform cuts, you can send contributions directly via Binance Pay, Wise, or local bank transfers in under 60 seconds.
       </div>
+    </div>
+
+    <!-- INSTANT CARD / APPLE PAY / GOOGLE PAY COFFEE CARD -->
+    <div style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.13) 0%, rgba(15, 23, 42, 0.96) 100%); border: 1.5px solid rgba(255, 221, 0, 0.48); border-radius: 18px; padding: 26px 28px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; color: #FFFFFF; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);">
+      <div style="max-width: 680px;">
+        <div style="display:inline-block; padding:4px 11px; border-radius:6px; background:rgba(255, 221, 0, 0.2); color:#FDE047; font-size:11.5px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:10px;">☕ INSTANT CARD &bull; APPLE PAY &bull; GOOGLE PAY</div>
+        <h2 style="margin:0 0 8px 0; font-size:26px; font-family: var(--font-academic, serif); color:#FFFFFF;">Buy Ahmad a Coffee ($5)</h2>
+        <p style="margin:0; font-size:15px; color:#E2E8F0; line-height:1.55;">
+          The fastest way to support Turnitout from anywhere in the world using Card, Apple Pay, Google Pay, or Crypto (auto-converted to your local currency).
+        </p>
+      </div>
+      <a href="https://whop.com/checkout/ch_QfNVCfYPoCmhVk4" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:14px 26px; border-radius:11px; background:linear-gradient(135deg, #FFE11A 0%, #FFDD00 100%); color:#0D0C22; font-weight:800; font-size:15px; text-decoration:none; box-shadow:0 6px 20px rgba(255, 221, 0, 0.35);">
+        ☕ Buy me a coffee ($5) →
+      </a>
     </div>
 
     <!-- FEATURED SPOTLIGHT CARD: Binance Pay (Crypto) -->
