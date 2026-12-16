@@ -147,3 +147,16 @@ Turnitout is deployed across an 8-node cluster to guarantee zero downtime and by
 * 💬 **WhatsApp Direct Developer Support:** [Chat on WhatsApp (+92 322 5522383)](https://wa.me/923225522383)
 * 🌐 **Official Website & Docs:** [https://ahmadhassan-bted.github.io/Turnitout-Humanizer/](https://ahmadhassan-bted.github.io/Turnitout-Humanizer/)
 * 🐞 **Feature Requests & Bug Reporting:** [Submit a GitHub Issue](https://github.com/AhmadHassan-BTed/Turnitout-Humanizer/issues/new)
+
+---
+
+## Word-Limit Counter and Fit Preview (Guide Page Tool)
+
+The [word-limit guide page](https://ahmadhassan-bted.github.io/Turnitout-Humanizer/word-limit-guide.html) includes a browser-side checker:
+
+1. Paste your humanized text. Nothing is uploaded.
+2. Pick a preset maximum (100, 250, 500, or 1000 words), enter a custom maximum, or choose no limit.
+3. Watch the live counter, for example `187/250 words`, with the remaining or over amount.
+4. If the text is over the limit, copy the complete-sentence fit preview. It keeps the longest set of complete sentences within the limit and never cuts mid-sentence.
+
+This is a checking aid on the guide page. Rewriting text to fit a maximum while keeping the meaning belongs in the core app, and the tool does not claim the humanizer itself enforces a maximum.
