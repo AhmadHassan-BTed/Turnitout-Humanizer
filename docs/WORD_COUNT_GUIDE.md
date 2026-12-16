@@ -19,7 +19,7 @@ Your text will be humanized via strict 1:1 contextual substitution with **0 adde
 
 ## 1. Why Do Default Presets Increase Word Count?
 
-AI detectors (such as Turnitin, GPTZero, and CopyLeaks) scan documents for **Burstiness**—the statistical variation in sentence length and syntactic complexity across paragraphs. Machine-generated text tends to have uniform, flat sentence lengths.
+AI detectors (such as Turnitin, GPTZero, and Copyleaks) scan documents for **Burstiness**—the statistical variation in sentence length and syntactic complexity across paragraphs. Machine-generated text tends to have uniform, flat sentence lengths.
 
 To naturally break this uniformity, Turnitout's default high-intensity presets inject:
 * **Discourse Connectives (Transition Injection):** Phrases like *"Furthermore"*, *"In contrast"*, or *"Consequently"* (+2 to +4 words per sentence).

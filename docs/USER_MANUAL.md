@@ -42,7 +42,7 @@
 Most commercial humanizers (e.g., QuillBot, Undetectable AI, StealthGPT) rely on third-party Large Language Models (LLMs) to re-paraphrase user text. For academic research, theses, and technical publications, this approach carries severe vulnerabilities:
 
 * **Factual Hallucinations:** Generative models frequently alter historical dates, mathematical values, statistical significance levels ($p$-values), and citation references.
-* **Secondary AI Footprints:** Because LLMs generate text based on next-token predictability, their output produces low mathematical perplexity and flat sentence burstiness, leading to secondary flags on detectors like Turnitin AI and CopyLeaks.
+* **Secondary AI Footprints:** Because LLMs generate text based on next-token predictability, their output produces low mathematical perplexity and flat sentence burstiness, leading to secondary flags on detectors like Turnitin AI and Copyleaks.
 * **Format Corruption:** Plaintext LLM wrappers destroy LaTeX math environments, equations, Word XML styles, footnotes, tables, and programming syntax.
 
 ### The Black-Box Paradigm

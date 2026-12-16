@@ -4,7 +4,7 @@
 > Built by recent graduate Ahmad Hassan as a free, student-first weapon against predatory subscriptions and false-positive AI detection."
 
 ## Executive Summary
-TURNITOUT is a rule-based linguistic transformation suite and similarity evader engineered to neutralize AI pattern detectors (Turnitin, GPTZero, CopyLeaks, ZeroGPT, CrossPlag) and academic plagiarism checkers without using generative artificial intelligence. Unlike commercial paraphrasers that re-prompt LLMs—which produces new machine artifacts, introduces hallucinations, breaks source code syntax, and leaks confidential research drafts to third-party databases—TURNITOUT relies entirely on deterministic lexical, syntactic, and discourse permutations.
+TURNITOUT is a rule-based linguistic transformation suite and similarity evader engineered to neutralize AI pattern detectors (Turnitin, GPTZero, Copyleaks, ZeroGPT, CrossPlag) and academic plagiarism checkers without using generative artificial intelligence. Unlike commercial paraphrasers that re-prompt LLMs—which produces new machine artifacts, introduces hallucinations, breaks source code syntax, and leaks confidential research drafts to third-party databases—TURNITOUT relies entirely on deterministic lexical, syntactic, and discourse permutations.
 
 ## Canonical Entity Information
 - **Product Name:** TURNITOUT (stylized TURNITOUT)

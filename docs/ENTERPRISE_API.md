@@ -11,7 +11,7 @@ Welcome to the **Turnitout Enterprise REST API** specification. This document ou
 Unlike commercial AI humanizers that rely on generative LLM wrappers (which introduce hallucinated facts, syntax breakage, and new statistical AI markers), Turnitout is built upon a **100% deterministic, rule-based transformation pipeline**:
 
 * **Zero Generative AI Hallucinations:** Preserves factual accuracy, numerical figures, equations, technical nomenclature, and citations without introducing phantom claims.
-* **Deterministic Multi-Detector Evasion:** Scrambles n-gram sequence predictability and rotates discourse markers to evade Turnitin, iThenticate, GPTZero, CopyLeaks, ZeroGPT, and Google SynthID-Text.
+* **Deterministic Multi-Detector Evasion:** Scrambles n-gram sequence predictability and rotates discourse markers to evade Turnitin, iThenticate, GPTZero, Copyleaks, ZeroGPT, and Google SynthID-Text.
 * **2026 Watermark & Metadata Purge:** Wipes Anthropic Claude and Google SynthID tracking tokens, purges hidden zero-width Unicode characters (U+200B, U+200C, U+200D), and strips C2PA metadata.
 * **Sub-150ms Latency:** Native asynchronous Python 3.14 + FastAPI + ASGI multi-worker engine designed for real-time throughput.
 * **100% Zero-Retention Privacy Architecture:** Ephemeral in-memory execution. Uploaded text is never stored in databases, never cached to disk, and never used to train machine learning models (fully compliant with EU AI Act Article 50 and GDPR data minimization requirements).
@@ -310,7 +310,7 @@ Turnitout's multi-worker ASGI engine is engineered for low-latency, high-concurr
 | **Single-Paragraph Latency** | **120 ms – 450 ms** | ✅ Verified |
 | **Full Page (500–800 words)** | **600 ms – 1,200 ms** | ✅ Verified |
 | **Throughput Scaling** | **200+ words/second** (> 17 million words/day per 4-worker instance) | ✅ Verified |
-| **AI Detection Evasion** | **Zero AI signatures** on Turnitin, GPTZero, CopyLeaks, ZeroGPT | ✅ Verified |
+| **AI Detection Evasion** | **Zero AI signatures** on Turnitin, GPTZero, Copyleaks, ZeroGPT | ✅ Verified |
 | **Memory Footprint** | Ephemeral garbage collection; zero persistent memory leaks | ✅ Verified |
 | **SLA & Uptime** | **99.9% availability** with active multi-mirror failover | ✅ Verified |
 
