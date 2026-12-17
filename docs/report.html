@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Originality and AI-Pattern Report - TURNITOUT</title>
+  <meta name="description" content="Paste text and get a local report with counts, repeated phrases and sentence-pattern indicators. Nothing is uploaded. This is not a web plagiarism scan.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ahmadhassan-bted.github.io/Turnitout-Humanizer/report.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .report-tool { background: var(--bg-notebook); border: 1px solid var(--border-rough); border-left: 4px solid var(--ballpoint-blue); border-radius: 6px; padding: 18px 20px; margin: 25px 0; }
+    .report-tool textarea { width: 100%; box-sizing: border-box; min-height: 180px; padding: 12px; border-radius: 6px; border: 1px solid var(--border-rough); font-family: var(--font-ui); font-size: 15px; line-height: 1.6; background: var(--bg-card-alt); color: var(--text-ink); }
+    .report-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .report-actions button { font-family: var(--font-ui); font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--border-rough); background: var(--ballpoint-blue); color: #fff; cursor: pointer; }
+    .report-actions button.secondary { background: var(--bg-card-alt); color: var(--text-ink); }
+    .report-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    @media (max-width: 760px) { .report-grid { grid-template-columns: 1fr; } }
+    .report-pane { background: var(--bg-card-alt); border: 1px dashed var(--tape-border); border-radius: 6px; padding: 14px; font-size: 15px; line-height: 1.65; color: var(--text-ink); white-space: pre-wrap; word-break: break-word; }
+    .report-pane mark { background: var(--highlighter-subtle); color: inherit; padding: 0 2px; border-radius: 2px; }
+    .report-findings { font-size: 15px; line-height: 1.65; color: var(--text-ink); }
+    .report-findings li { margin-bottom: 6px; }
+    .report-note { background: rgba(246, 216, 107, 0.15); border: 1px solid var(--highlighter); border-radius: 6px; padding: 14px 16px; font-size: 15px; line-height: 1.6; color: var(--text-ink); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a href="index.html" class="brand-wrapper" aria-label="TURNITOUT Home">
+      <img src="assets/logo.svg" alt="TURNITOUT" class="brand-logo-img">
+      <div class="brand-tagline"># Intelligent Similarity Evasion &amp; Multi-Algorithm Checker</div>
+    </a>
+    <nav class="nav-links">
+      <a href="how-it-works.html" class="nav-link">How It Works</a>
+      <a href="user-manual.html" class="nav-link">User Manual</a>
+      <a href="word-limit-guide.html" class="nav-link">Word Limit Guide</a>
+      <a href="report.html" class="nav-link active">Report</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html" class="theme-toggle-btn">Back to Manifesto</a>
+      <a href="https://turnitout.streamlit.app/" target="_blank" rel="noopener noreferrer" class="app-launch-btn">Launch Live App</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="manifesto-card">
+      <div class="manifesto-header">
+        <h1 class="manifesto-title">Local Originality and <span class="highlight">AI-Pattern Report</span></h1>
+      </div>
+      <p class="manifesto-story">
+        Paste your text and get a report you can download. The analysis runs
+        entirely in your browser and nothing is uploaded.
+      </p>
+      <div class="report-note">
+        <strong>What this is and is not.</strong> This page checks patterns inside
+        the text you paste: repeated phrases, repeated words, and sentence-length
+        patterns. It does not scan the web or any database for plagiarism, and
+        pattern indicators are not proof that text was written by AI. Web-scale
+        scanning would need a server-side service.
+      </div>
+
+      <div class="report-tool">
+        <label for="report-text" style="font-family: var(--font-ui); font-weight: 700;">Your text</label>
+        <textarea id="report-text" placeholder="Paste your text here"></textarea>
+        <div class="report-actions">
+          <button type="button" id="report-run">Generate report</button>
+          <button type="button" id="report-download" class="secondary" disabled>Download report (.txt)</button>
+        </div>
+        <p id="report-status" style="font-size: 14px; color: var(--text-muted); margin: 0;" aria-live="polite"></p>
+        <div class="report-grid" id="report-results" style="display: none;">
+          <div>
+            <h2 class="section-heading" style="margin-top: 0;">Your text, flagged sentences highlighted</h2>
+            <div class="report-pane" id="report-highlighted"></div>
+          </div>
+          <div>
+            <h2 class="section-heading" style="margin-top: 0;">Findings</h2>
+            <ul class="report-findings" id="report-findings"></ul>
+          </div>
+        </div>
+      </div>
+    </article>
+    <footer class="footer-section">
+      <p>TURNITOUT. Built by students, for students. Zero corporate paywalls, zero data retention.</p>
+    </footer>
+  </main>
+
+  <script>
+  var STOPWORDS = Object.assign(Object.create(null), { the:1, and:1, for:1, with:1, that:1, this:1, from:1, are:1, was:1, were:1, has:1, have:1, had:1, not:1, but:1, its:1, it:1, in:1, on:1, of:1, to:1, a:1, an:1, is:1, as:1, by:1, or:1, be:1, at:1 });
+
+  function reportWords(text) {
+    var trimmed = text.trim();
+    return trimmed ? trimmed.split(/\s+/) : [];
+  }
+  function reportSentences(text) {
+    var trimmed = text.trim();
+    if (!trimmed) { return []; }
+    var parts = trimmed.match(/(?:[^.!?]|[.!?](?!["')\]]*(?:\s|$)))+[.!?]*["')\]]*/g) || [];
+    return parts.map(function (part) { return part.trim(); }).filter(Boolean);
+  }
+  function normalizedWords(text) {
+    return text.toLowerCase().replace(/[^a-z0-9\s'-]/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  function analyzeText(text) {
+    var words = reportWords(text);
+    var sentences = reportSentences(text);
+    var paragraphs = text.split(/\n\s*\n/).filter(function (p) { return p.trim(); });
+    var lengths = sentences.map(function (s) { return reportWords(s).length; });
+    var avg = lengths.length ? lengths.reduce(function (a, b) { return a + b; }, 0) / lengths.length : 0;
+    var variance = lengths.length
+      ? lengths.reduce(function (sum, n) { return sum + Math.pow(n - avg, 2); }, 0) / lengths.length
+      : 0;
+    var stdev = Math.sqrt(variance);
+
+    var norm = normalizedWords(text);
+    var phraseCounts = Object.create(null);
+    for (var i = 0; i + 2 < norm.length; i++) {
+      var phrase = norm.slice(i, i + 3).join(' ');
+      phraseCounts[phrase] = (phraseCounts[phrase] || 0) + 1;
+    }
+    var repeatedPhrases = Object.keys(phraseCounts)
+      .filter(function (p) { return phraseCounts[p] > 1; })
+      .sort(function (a, b) { return phraseCounts[b] - phraseCounts[a]; })
+      .slice(0, 10)
+      .map(function (p) { return { phrase: p, count: phraseCounts[p] }; });
+
+    var wordCounts = Object.create(null);
+    norm.forEach(function (w) {
+      if (w.length > 2 && !STOPWORDS[w]) { wordCounts[w] = (wordCounts[w] || 0) + 1; }
+    });
+    var repeatedWords = Object.keys(wordCounts)
+      .filter(function (w) { return wordCounts[w] > 2; })
+      .sort(function (a, b) { return wordCounts[b] - wordCounts[a]; })
+      .slice(0, 10)
+      .map(function (w) { return { word: w, count: wordCounts[w] }; });
+
+    var openings = Object.create(null);
+    sentences.forEach(function (s) {
+      var opening = normalizedWords(s).slice(0, 2).join(' ');
+      if (opening) { openings[opening] = (openings[opening] || 0) + 1; }
+    });
+    var flagged = sentences.map(function (sentence, index) {
+      var reasons = [];
+      if (sentences.length >= 4 && Math.abs(lengths[index] - avg) <= 2) {
+        reasons.push('sentence length close to the average (' + lengths[index] + ' words)');
+      }
+      var opening = normalizedWords(sentence).slice(0, 2).join(' ');
+      if (opening && openings[opening] > 1) {
+        reasons.push('repeated sentence opening "' + opening + '"');
+      }
+      return { sentence: sentence, reasons: reasons };
+    });
+
+    return {
+      wordCount: words.length,
+      sentenceCount: sentences.length,
+      paragraphCount: paragraphs.length,
+      averageSentenceLength: Math.round(avg * 10) / 10,
+      sentenceLengthVariation: Math.round(stdev * 10) / 10,
+      repeatedPhrases: repeatedPhrases,
+      repeatedWords: repeatedWords,
+      flagged: flagged
+    };
+  }
+  function buildReportText(result) {
+    var lines = [
+      'Turnitout local originality and AI-pattern report',
+      '',
+      'Method and limits: this report was generated locally in the browser from the pasted text only. It does not scan the web or any database for plagiarism, and pattern indicators are not proof of AI writing.',
+      '',
+      'Words: ' + result.wordCount,
+      'Sentences: ' + result.sentenceCount,
+      'Paragraphs: ' + result.paragraphCount,
+      'Average sentence length: ' + result.averageSentenceLength + ' words',
+      'Sentence length variation (standard deviation): ' + result.sentenceLengthVariation + ' words',
+      '',
+      'Repeated phrases (3 words):'
+    ];
+    if (result.repeatedPhrases.length) {
+      result.repeatedPhrases.forEach(function (item) { lines.push('- "' + item.phrase + '" x' + item.count); });
+    } else { lines.push('- None found.'); }
+    lines.push('', 'Most repeated words:');
+    if (result.repeatedWords.length) {
+      result.repeatedWords.forEach(function (item) { lines.push('- ' + item.word + ' x' + item.count); });
+    } else { lines.push('- None found.'); }
+    lines.push('', 'Flagged sentences (indicators only):');
+    var flaggedOnly = result.flagged.filter(function (f) { return f.reasons.length; });
+    if (flaggedOnly.length) {
+      flaggedOnly.forEach(function (f) { lines.push('- ' + f.sentence + ' [' + f.reasons.join('; ') + ']'); });
+    } else { lines.push('- None flagged.'); }
+    return lines.join('\n') + '\n';
+  }
+  function escapeHtml(text) {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  if (typeof document !== 'undefined') {
+    (function () {
+      var lastReport = '';
+      var textEl = document.getElementById('report-text');
+      var statusEl = document.getElementById('report-status');
+      var resultsEl = document.getElementById('report-results');
+      var highlightedEl = document.getElementById('report-highlighted');
+      var findingsEl = document.getElementById('report-findings');
+      var downloadBtn = document.getElementById('report-download');
+
+      document.getElementById('report-run').addEventListener('click', function () {
+        var text = textEl.value;
+        if (!text.trim()) {
+          statusEl.textContent = 'Paste some text first.';
+          resultsEl.style.display = 'none';
+          downloadBtn.disabled = true;
+          lastReport = '';
+          return;
+        }
+        var result = analyzeText(text);
+        lastReport = buildReportText(result);
+        highlightedEl.innerHTML = result.flagged.map(function (f) {
+          return f.reasons.length
+            ? '<mark>' + escapeHtml(f.sentence) + '</mark>'
+            : escapeHtml(f.sentence);
+        }).join(' ');
+        var items = [
+          result.wordCount + ' words, ' + result.sentenceCount + ' sentences, ' + result.paragraphCount + ' paragraphs.',
+          'Average sentence length ' + result.averageSentenceLength + ' words, variation ' + result.sentenceLengthVariation + ' words. Low variation can read as uniform.'
+        ];
+        if (result.repeatedPhrases.length) {
+          items.push('Repeated phrases: ' + result.repeatedPhrases.map(function (i) {
+            return '"' + i.phrase + '" x' + i.count;
+          }).join(', ') + '.');
+        } else { items.push('No repeated 3-word phrases found.'); }
+        if (result.repeatedWords.length) {
+          items.push('Most repeated words: ' + result.repeatedWords.map(function (i) {
+            return i.word + ' x' + i.count;
+          }).join(', ') + '.');
+        }
+        var flaggedCount = result.flagged.filter(function (f) { return f.reasons.length; }).length;
+        items.push(flaggedCount + ' of ' + result.sentenceCount + ' sentences flagged as pattern indicators. Indicators are not proof of AI writing.');
+        findingsEl.innerHTML = items.map(function (item) {
+          return '<li>' + escapeHtml(item) + '</li>';
+        }).join('');
+        resultsEl.style.display = 'grid';
+        downloadBtn.disabled = false;
+        statusEl.textContent = 'Report generated locally. Nothing was uploaded.';
+      });
+
+      textEl.addEventListener('input', function () {
+        if (!textEl.value.trim()) {
+          lastReport = '';
+          downloadBtn.disabled = true;
+          resultsEl.style.display = 'none';
+          statusEl.textContent = '';
+          return;
+        }
+        if (lastReport) {
+          lastReport = '';
+          downloadBtn.disabled = true;
+          statusEl.textContent = 'Text changed. Click "Generate report" to refresh.';
+        }
+      });
+
+      downloadBtn.addEventListener('click', function () {
+        if (!lastReport) { return; }
+        var blob = new Blob([lastReport], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'turnitout-local-report.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { analyzeText: analyzeText, buildReportText: buildReportText, escapeHtml: escapeHtml };
+  }
+  </script>
+  <script src="cluster-balancer.js"></script>
+</body>
+</html>
