@@ -16,10 +16,11 @@
     .report-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
     .report-actions button { font-family: var(--font-ui); font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--border-rough); background: var(--ballpoint-blue); color: #fff; cursor: pointer; }
     .report-actions button.secondary { background: var(--bg-card-alt); color: var(--text-ink); }
+    .report-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
     .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
     @media (max-width: 760px) { .report-grid { grid-template-columns: 1fr; } }
     .report-pane { background: var(--bg-card-alt); border: 1px dashed var(--tape-border); border-radius: 6px; padding: 14px; font-size: 15px; line-height: 1.65; color: var(--text-ink); white-space: pre-wrap; word-break: break-word; }
-    .report-pane mark { background: rgba(246, 216, 107, 0.65); color: inherit; padding: 0 2px; border-radius: 2px; }
+    .report-pane mark { background: var(--highlighter-subtle); color: inherit; padding: 0 2px; border-radius: 2px; }
     .report-findings { font-size: 15px; line-height: 1.65; color: var(--text-ink); }
     .report-findings li { margin-bottom: 6px; }
     .report-note { background: rgba(246, 216, 107, 0.15); border: 1px solid var(--highlighter); border-radius: 6px; padding: 14px 16px; font-size: 15px; line-height: 1.6; color: var(--text-ink); }
@@ -87,14 +88,16 @@
   </main>
 
   <script>
-  var STOPWORDS = { the:1, and:1, for:1, with:1, that:1, this:1, from:1, are:1, was:1, were:1, has:1, have:1, had:1, not:1, but:1, its:1, it:1, in:1, on:1, of:1, to:1, a:1, an:1, is:1, as:1, by:1, or:1, be:1, at:1 };
+  var STOPWORDS = Object.assign(Object.create(null), { the:1, and:1, for:1, with:1, that:1, this:1, from:1, are:1, was:1, were:1, has:1, have:1, had:1, not:1, but:1, its:1, it:1, in:1, on:1, of:1, to:1, a:1, an:1, is:1, as:1, by:1, or:1, be:1, at:1 });
 
   function reportWords(text) {
     var trimmed = text.trim();
     return trimmed ? trimmed.split(/\s+/) : [];
   }
   function reportSentences(text) {
-    var parts = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [];
+    var trimmed = text.trim();
+    if (!trimmed) { return []; }
+    var parts = trimmed.match(/(?:[^.!?]|[.!?](?!["')\]]*(?:\s|$)))+[.!?]*["')\]]*/g) || [];
     return parts.map(function (part) { return part.trim(); }).filter(Boolean);
   }
   function normalizedWords(text) {
@@ -112,7 +115,7 @@
     var stdev = Math.sqrt(variance);
 
     var norm = normalizedWords(text);
-    var phraseCounts = {};
+    var phraseCounts = Object.create(null);
     for (var i = 0; i + 2 < norm.length; i++) {
       var phrase = norm.slice(i, i + 3).join(' ');
       phraseCounts[phrase] = (phraseCounts[phrase] || 0) + 1;
@@ -123,7 +126,7 @@
       .slice(0, 10)
       .map(function (p) { return { phrase: p, count: phraseCounts[p] }; });
 
-    var wordCounts = {};
+    var wordCounts = Object.create(null);
     norm.forEach(function (w) {
       if (w.length > 2 && !STOPWORDS[w]) { wordCounts[w] = (wordCounts[w] || 0) + 1; }
     });
@@ -133,7 +136,7 @@
       .slice(0, 10)
       .map(function (w) { return { word: w, count: wordCounts[w] }; });
 
-    var openings = {};
+    var openings = Object.create(null);
     sentences.forEach(function (s) {
       var opening = normalizedWords(s).slice(0, 2).join(' ');
       if (opening) { openings[opening] = (openings[opening] || 0) + 1; }
@@ -242,6 +245,21 @@
         resultsEl.style.display = 'grid';
         downloadBtn.disabled = false;
         statusEl.textContent = 'Report generated locally. Nothing was uploaded.';
+      });
+
+      textEl.addEventListener('input', function () {
+        if (!textEl.value.trim()) {
+          lastReport = '';
+          downloadBtn.disabled = true;
+          resultsEl.style.display = 'none';
+          statusEl.textContent = '';
+          return;
+        }
+        if (lastReport) {
+          lastReport = '';
+          downloadBtn.disabled = true;
+          statusEl.textContent = 'Text changed. Click "Generate report" to refresh.';
+        }
       });
 
       downloadBtn.addEventListener('click', function () {
