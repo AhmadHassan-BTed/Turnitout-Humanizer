@@ -142,6 +142,18 @@
       margin: 25px 0;
       color: var(--text-ink);
     }
+    .wl-tool { background: var(--bg-notebook); border: 1px solid var(--border-rough); border-left: 4px solid var(--ballpoint-blue); border-radius: 6px; padding: 18px 20px; margin: 25px 0; }
+    .wl-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+    .wl-presets button, .wl-copy { font-family: var(--font-ui); font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-rough); background: var(--bg-card-alt); color: var(--text-ink); cursor: pointer; }
+    .wl-presets button[aria-pressed="true"] { background: var(--ballpoint-blue); color: #fff; }
+    .wl-copy:disabled { opacity: 0.5; cursor: not-allowed; }
+    .wl-tool textarea { width: 100%; box-sizing: border-box; min-height: 140px; padding: 12px; border-radius: 6px; border: 1px solid var(--border-rough); font-family: var(--font-ui); font-size: 15px; line-height: 1.6; background: var(--bg-card-alt); color: var(--text-ink); }
+    .wl-counter { font-family: var(--font-mono); font-size: 16px; font-weight: 700; margin: 12px 0 4px; color: var(--text-ink); }
+    .wl-counter.over { color: #BA1A32; }
+    .wl-status { font-size: 14px; color: var(--text-muted); margin: 0 0 12px; }
+    .wl-custom { width: 110px; padding: 8px; border-radius: 6px; border: 1px solid var(--border-rough); background: var(--bg-card-alt); color: var(--text-ink); font-family: var(--font-mono); font-size: 14px; }
+    .wl-fit { display: none; margin-top: 16px; }
+    .wl-fit-text { white-space: pre-wrap; background: var(--bg-card-alt); border: 1px dashed var(--tape-border); border-radius: 6px; padding: 14px; font-size: 15px; line-height: 1.6; color: var(--text-ink); }
   </style>
 
   <script type="application/ld+json">
@@ -474,6 +486,38 @@
         </p>
       </div>
 
+      <h2 class="section-heading" style="margin-top: 40px;">Word-Limit Counter and Fit Preview</h2>
+      <div class="wl-tool" id="word-limit-tool">
+        <p style="font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-top: 0;">
+          Paste your humanized text, pick a maximum, and watch the live counter.
+          Everything runs in your browser and nothing is uploaded. If the text is
+          over the limit, the preview below keeps the longest set of complete
+          sentences that fits, so nothing is cut mid-sentence. This is a checking
+          aid on this guide page. Rewriting text to fit a maximum while keeping
+          the meaning belongs in the core app, and this tool does not claim the
+          humanizer itself enforces a maximum.
+        </p>
+        <div class="wl-presets" role="group" aria-label="Word limit presets">
+          <button type="button" data-limit="100" aria-pressed="false">100</button>
+          <button type="button" data-limit="250" aria-pressed="true">250</button>
+          <button type="button" data-limit="500" aria-pressed="false">500</button>
+          <button type="button" data-limit="1000" aria-pressed="false">1000</button>
+          <button type="button" data-limit="none" aria-pressed="false">No limit</button>
+          <label style="font-family: var(--font-ui); font-size: 14px;">Custom
+            <input class="wl-custom" id="wl-custom" type="number" min="1" step="1" placeholder="e.g. 187">
+          </label>
+        </div>
+        <label for="wl-text" style="font-family: var(--font-ui); font-weight: 700;">Your text</label>
+        <textarea id="wl-text" placeholder="Paste your humanized text here"></textarea>
+        <p class="wl-counter" id="wl-counter" aria-live="polite">0/250 words</p>
+        <p class="wl-status" id="wl-status">250 words remaining.</p>
+        <div class="wl-fit" id="wl-fit">
+          <p style="font-family: var(--font-ui); font-weight: 700; margin-bottom: 8px;">Complete-sentence fit preview (<span id="wl-fit-count">0</span> words)</p>
+          <div class="wl-fit-text" id="wl-fit-text"></div>
+          <p style="margin-top: 12px;"><button type="button" class="wl-copy" id="wl-copy">Copy preview</button>
+          <span id="wl-copied" style="font-size: 14px; color: var(--text-muted);"></span></p>
+        </div>
+      </div>
       <!-- Verification callout -->
       <div style="background: var(--bg-card-alt); border: 1px solid var(--border-rough); border-radius: 8px; padding: 24px; margin-top: 35px; text-align: center;">
         <h3 style="margin-top: 0; font-family: var(--font-ui); color: var(--ballpoint-blue);">
@@ -494,6 +538,108 @@
     </footer>
   </main>
 
+  <script>
+  (function () {
+    var limit = 250;
+    var lastFitText = '';
+    var textEl = document.getElementById('wl-text');
+    var counterEl = document.getElementById('wl-counter');
+    var statusEl = document.getElementById('wl-status');
+    var fitEl = document.getElementById('wl-fit');
+    var fitTextEl = document.getElementById('wl-fit-text');
+    var fitCountEl = document.getElementById('wl-fit-count');
+    var customEl = document.getElementById('wl-custom');
+    var copyBtn = document.getElementById('wl-copy');
+    var copiedEl = document.getElementById('wl-copied');
+    var buttons = document.querySelectorAll('.wl-presets button[data-limit]');
+    var lastPresetBtn = document.querySelector('.wl-presets button[data-limit="250"]');
+    var lastPresetLimit = 250;
+    function pluralWord(n) { return n === 1 ? '1 word' : n + ' words'; }
+    function countWords(text) { var trimmed = text.trim(); return trimmed ? trimmed.split(/\s+/).length : 0; }
+    function splitSentences(text) {
+      var trimmed = text.trim();
+      if (!trimmed) return [];
+      var parts = trimmed.match(/(?:[^.!?]|[.!?](?!["')\]]*(?:\s|$)))+[.!?]*["')\]]*/g) || [];
+      return parts.map(function (part) { return part.trim(); }).filter(Boolean);
+    }
+    function fitPreview(text, max) {
+      var kept = [];
+      var total = 0;
+      var sentences = splitSentences(text);
+      for (var i = 0; i < sentences.length; i++) {
+        var words = countWords(sentences[i]);
+        if (total + words > max) { break; }
+        kept.push(sentences[i]);
+        total += words;
+      }
+      return { text: kept.join(' '), words: total };
+    }
+    function setLimit(value, source) {
+      limit = value;
+      buttons.forEach(function (btn) { btn.setAttribute('aria-pressed', String(source === btn)); });
+      update();
+    }
+    function update() {
+      copiedEl.textContent = '';
+      var words = countWords(textEl.value);
+      if (limit === null) {
+        counterEl.textContent = pluralWord(words) + ', no limit set';
+        counterEl.classList.remove('over');
+        statusEl.textContent = 'Pick a preset or enter a custom maximum to check against a limit.';
+        lastFitText = '';
+        copyBtn.disabled = true;
+        fitEl.style.display = 'none';
+        return;
+      }
+      counterEl.textContent = words + '/' + limit + ' words';
+      var over = words > limit;
+      counterEl.classList.toggle('over', over);
+      statusEl.textContent = over ? pluralWord(words - limit) + ' over the limit.' : pluralWord(limit - words) + ' remaining.';
+      if (over) {
+        var fit = fitPreview(textEl.value, limit);
+        lastFitText = fit.text;
+        fitTextEl.textContent = fit.text || 'No complete sentence fits within this limit.';
+        fitCountEl.textContent = fit.words;
+        copyBtn.disabled = !lastFitText;
+        fitEl.style.display = 'block';
+      } else {
+        lastFitText = '';
+        copyBtn.disabled = true;
+        fitEl.style.display = 'none';
+      }
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        customEl.value = '';
+        lastPresetBtn = btn;
+        lastPresetLimit = btn.dataset.limit === 'none' ? null : parseInt(btn.dataset.limit, 10);
+        setLimit(lastPresetLimit, btn);
+      });
+    });
+    customEl.addEventListener('input', function () {
+      var raw = customEl.value.trim();
+      if (!raw) {
+        setLimit(lastPresetLimit, lastPresetBtn);
+        return;
+      }
+      var value = parseInt(raw, 10);
+      if (value > 0) { setLimit(value, null); }
+    });
+    textEl.addEventListener('input', update);
+    copyBtn.addEventListener('click', function () {
+      if (!lastFitText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastFitText).then(
+          function () { copiedEl.textContent = 'Copied.'; },
+          function () { copiedEl.textContent = 'Copy failed, select the preview text manually.'; }
+        );
+      } else {
+        copiedEl.textContent = 'Copy is not available here, select the preview text manually.';
+      }
+    });
+    update();
+  })();
+  </script>
   <script src="cluster-balancer.js"></script>
 </body>
 </html>
